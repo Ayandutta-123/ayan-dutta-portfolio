@@ -6,9 +6,15 @@ import { useInView } from "react-intersection-observer";
 type AnimatedWordsProps = {
   title: string;
   style: string;
+  /** Seconds to wait before the words slide in */
+  delay?: number;
 };
 
-const AnimatedWords: React.FC<AnimatedWordsProps> = ({ title, style }) => {
+const AnimatedWords: React.FC<AnimatedWordsProps> = ({
+  title,
+  style,
+  delay = 6,
+}) => {
   const ctrls = useAnimation();
 
   const { ref, inView } = useInView({
@@ -35,7 +41,7 @@ const AnimatedWords: React.FC<AnimatedWordsProps> = ({ title, style }) => {
       opacity: 1,
       y: 0,
       transition: {
-        delay: 6,
+        delay,
         ease: [0.2, 0.65, 0.3, 0.9],
         duration: 1,
       },
@@ -55,7 +61,7 @@ const AnimatedWords: React.FC<AnimatedWordsProps> = ({ title, style }) => {
     <h1 aria-label={title} role="heading">
       <motion.span
         ref={ref}
-        className="flex max-w-full flex-col overflow-hidden text-center text-[clamp(42px,13vw,96px)] font-extrabold leading-[0.8em] text-[var(--text)] sm:max-w-[500px] sm:text-[120px] sm:leading-[0.85em] md:max-w-[900px] md:text-[155.5px] lg:text-[215px]"
+        className="flex max-w-full flex-col overflow-hidden px-[0.05em] pb-[0.2em] text-center text-[clamp(42px,13vw,96px)] font-extrabold leading-[0.8em] text-[var(--text)] sm:max-w-[500px] sm:text-[120px] sm:leading-[0.85em] md:max-w-[900px] md:text-[155.5px] lg:text-[215px]"
       >
         {title.split(" ").map((word, index) => (
           <motion.div
@@ -67,10 +73,11 @@ const AnimatedWords: React.FC<AnimatedWordsProps> = ({ title, style }) => {
               delayChildren: index * 0.25,
               staggerChildren: 0.05,
             }}
-            className="flex items-center justify-center overflow-hidden"
+            // Extra room so the slide-up mask does not cut letter tails like "y"
+            className="-mb-[0.2em] flex items-center justify-center overflow-hidden pb-[0.2em]"
           >
             <motion.span className={style} variants={wordAnimation}>
-              {word + "\u00A0"}
+              {word}
             </motion.span>
           </motion.div>
         ))}

@@ -1,7 +1,11 @@
 "use client";
 
 import ProjectCard from "./ProjectCard";
-import { devProjects, ProjectProps } from "./projectDetails";
+import {
+  devProjects,
+  HOME_PROJECT_COUNT,
+  ProjectProps,
+} from "./projectDetails";
 import type { SanityProject } from "../../sanity/lib/types";
 
 type ProjectGridProps = {
@@ -29,7 +33,7 @@ const ProjectGrid = ({ projects }: ProjectGridProps) => {
   // Fall back to Sanity when local list is empty.
   const list =
     (devProjects as ProjectProps[]).length > 0
-      ? (devProjects as ProjectProps[])
+      ? (devProjects as ProjectProps[]).slice(0, HOME_PROJECT_COUNT)
       : cmsList && cmsList.length > 0
         ? cmsList
         : [];
@@ -40,6 +44,7 @@ const ProjectGrid = ({ projects }: ProjectGridProps) => {
         <ProjectCard
           id={project.id}
           key={`${project.id}-${project.name}`}
+          slug={project.slug}
           name={project.name}
           description={project.description}
           problem={project.problem}

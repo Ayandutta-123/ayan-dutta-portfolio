@@ -19,6 +19,7 @@ import {
 
 const ProjectCard = ({
   id,
+  slug,
   name,
   description,
   problem,
@@ -168,6 +169,7 @@ const ProjectCard = ({
         <ProjectDetailsModal
           open={detailsOpen}
           onClose={() => setDetailsOpen(false)}
+          slug={slug}
           name={name}
           problem={problem}
           solution={solution}

@@ -1,7 +1,10 @@
 "use client";
 
+import Link from "next/link";
+import { motion } from "framer-motion";
 import ProjectGrid from "./ProjectGrid";
 import AnimatedWords2 from "../animations/AnimatedWords2";
+import { riseWithFade } from "../animations/animations";
 import AnimatedBody from "../animations/AnimatedBody";
 import { monaSans } from "../fonts/monaSans";
 import type { SanityProject } from "../../sanity/lib/types";
@@ -30,6 +33,22 @@ const Work = ({ projects }: WorkProps) => {
       </div>
 
       <ProjectGrid projects={projects} />
+
+      <motion.div
+        className="mt-12 md:mt-16"
+        variants={riseWithFade}
+        initial="initial"
+        whileInView="animate"
+        viewport={{ once: true }}
+      >
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2 rounded-md border-2 border-[var(--text)] px-5 py-3 text-[14px] font-bold uppercase tracking-wide text-[var(--text)] sm:px-7 sm:text-[16px]"
+        >
+          More projects
+          <span aria-hidden="true">→</span>
+        </Link>
+      </motion.div>
     </section>
   );
 };

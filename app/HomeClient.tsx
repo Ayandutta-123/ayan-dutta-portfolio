@@ -1,16 +1,13 @@
 "use client";
 
 import Hero from "./hero-section/Hero";
-import useBlobity from "blobity/lib/react/useBlobity";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import PreLoader from "./animations/PreLoader/PreLoader";
-import { initialBlobityOptions } from "./utils/BlobityConfig";
-import NavBar from "./navbar/NavBar";
 import dynamic from "next/dynamic";
 import Education from "./reviews-section/EducationGrid";
 import type { PortfolioContent } from "../sanity/lib/types";
-import { ThemeProvider, useTheme } from "./theme/ThemeProvider";
 import HelpBubble from "./components/HelpBubble";
+import { introSeen, markIntroSeen } from "./utils/intro";
 
 const Work = dynamic(() => import("./work-section/Work"));
 const About = dynamic(() => import("./about-section/About"));
@@ -23,65 +20,46 @@ type HomeClientProps = {
   content: PortfolioContent;
 };
 
-function HomeShell({ content }: HomeClientProps) {
-  const { theme } = useTheme();
-  const blobityInstance = useBlobity(initialBlobityOptions);
+/** Go to the section in the address, waiting for sections that load late. */
+function scrollToHash(id: string) {
+  let tries = 0;
+  const stop = () => {
+    window.clearInterval(timer);
+    window.removeEventListener("wheel", stop);
+    window.removeEventListener("touchmove", stop);
+  };
+  const timer = window.setInterval(() => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
+    tries += 1;
+    if (tries >= 10) stop();
+  }, 100);
+  window.addEventListener("wheel", stop, { passive: true });
+  window.addEventListener("touchmove", stop, { passive: true });
+  return stop;
+}
+
+export default function HomeClient({ content }: HomeClientProps) {
+  const [skipIntro] = useState(introSeen);
 
   useEffect(() => {
-    if (!blobityInstance.current) return;
-
-    const isTouchOnly = window.matchMedia("(hover: none)").matches;
-    if (isTouchOnly) {
-      blobityInstance.current.destroy();
-      // Forget the destroyed instance: updating it later crashes the page
-      blobityInstance.current = null;
-      return;
-    }
-
-    // @ts-ignore for debugging purposes or playing around
-    window.blobity = blobityInstance.current;
-  }, [blobityInstance]);
-
-  useEffect(() => {
-    const blobity = blobityInstance.current as
-      | { updateOptions?: (o: Record<string, unknown>) => void }
-      | null;
-    if (!blobity?.updateOptions) return;
-
-    if (theme === "dark") {
-      blobity.updateOptions({
-        color: "#e4ded7",
-        dotColor: "#0e1016",
-        fontColor: "#0e1016",
-        invert: true,
-        opacity: 1,
-      });
-    } else {
-      // Solid black highlights break light UI — keep a soft tint instead
-      blobity.updateOptions({
-        color: "#0e1016",
-        dotColor: "#0e1016",
-        fontColor: "#0e1016",
-        invert: false,
-        opacity: 0.08,
-      });
-    }
-  }, [theme, blobityInstance]);
-
-  useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-    });
-  }, []);
+    markIntroSeen();
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) return scrollToHash(id);
+    // Coming back from another page: keep the spot the browser restored
+    if (skipIntro) return;
+    window.scrollTo({ top: 0, left: 0 });
+  }, [skipIntro]);
 
   return (
     <>
-      <PreLoader />
-      <NavBar />
+      {skipIntro ? null : <PreLoader />}
       <HelpBubble hero={content.hero} settings={content.settings} />
       <main className="flex w-full max-w-full flex-col items-center justify-center overflow-x-hidden bg-[var(--bg)] text-[var(--text)]">
-        <Hero hero={content.hero} settings={content.settings} />
+        <Hero
+          hero={content.hero}
+          settings={content.settings}
+          skipIntro={skipIntro}
+        />
         <About about={content.about} songs={content.songs} />
         <Work projects={content.projects} />
         <Skills />
@@ -91,13 +69,5 @@ function HomeShell({ content }: HomeClientProps) {
         <Footer settings={content.settings} />
       </main>
     </>
-  );
-}
-
-export default function HomeClient({ content }: HomeClientProps) {
-  return (
-    <ThemeProvider>
-      <HomeShell content={content} />
-    </ThemeProvider>
   );
 }

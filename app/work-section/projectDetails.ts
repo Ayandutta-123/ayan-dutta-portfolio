@@ -1,5 +1,33 @@
+/** Pictures available for the "How it works" steps on a project page. */
+export type StepIcon =
+  | "approve"
+  | "bot"
+  | "chart"
+  | "compare"
+  | "create"
+  | "design"
+  | "news"
+  | "promote"
+  | "publish"
+  | "review"
+  | "schedule"
+  | "search"
+  | "send"
+  | "sheet"
+  | "store"
+  | "target"
+  | "write";
+
+export type ProjectPhoto = {
+  /** Path inside the public folder, e.g. "/projects/my-photo.png" */
+  src: string;
+  /** Short description of what the photo shows */
+  alt: string;
+};
+
 export type ProjectProps = {
   id: number;
+  slug?: string;
   name: string;
   description: string;
   problem?: string;
@@ -12,10 +40,35 @@ export type ProjectProps = {
   available: boolean;
 };
 
-export const devProjects = [
+export type Project = ProjectProps & {
+  /** Page address: /projects/<slug> */
+  slug: string;
+  steps: { icon: StepIcon; label: string }[];
+  photos: ProjectPhoto[];
+};
+
+/** How many projects show on the home page. All of them show on /projects. */
+export const HOME_PROJECT_COUNT = 3;
+
+/**
+ * To add a project, copy one block below and change the details.
+ * Its card and its own page are created automatically.
+ * To add photos, put them in public/projects and list them in "photos":
+ *   photos: [{ src: "/projects/my-photo.png", alt: "Review dashboard" }],
+ * The first photo is also used on the project's card.
+ */
+export const devProjects: Project[] = [
   {
     id: 0,
+    slug: "ai-seo-blog-automation",
     name: "AI-Powered SEO Blog Automation System",
+    steps: [
+      { icon: "search", label: "Find keywords" },
+      { icon: "write", label: "Draft with Claude" },
+      { icon: "review", label: "Human review" },
+      { icon: "publish", label: "Publish to sites" },
+    ],
+    photos: [],
     description:
       "End-to-end AI SEO content automation that finds high-intent keywords, maps competitor gaps, drafts long-form SEO blog posts with Claude, and publishes after human QA to WordPress, Blogger, and static sites.",
     problem:
@@ -44,7 +97,15 @@ export const devProjects = [
   },
   {
     id: 1,
+    slug: "social-media-engine",
     name: "AI-Powered Multi-Channel Social Media Engine",
+    steps: [
+      { icon: "news", label: "Collect news" },
+      { icon: "create", label: "Create the post" },
+      { icon: "approve", label: "One-click approval" },
+      { icon: "send", label: "Auto-post" },
+    ],
+    photos: [],
     description:
       "Hands-free social media automation that scrapes industry news, competitor activity, and product manuals to generate brand-approved captions and Placid images for Instagram and LinkedIn — with one-click Microsoft Teams approval before auto-posting.",
     problem:
@@ -72,7 +133,15 @@ export const devProjects = [
   },
   {
     id: 2,
+    slug: "whatsapp-campaign-hub",
     name: "WhatsApp Campaign Hub",
+    steps: [
+      { icon: "sheet", label: "Upload Excel list" },
+      { icon: "bot", label: "AI writes template" },
+      { icon: "schedule", label: "Schedule" },
+      { icon: "chart", label: "Track results" },
+    ],
+    photos: [],
     description:
       "Centralized WhatsApp outreach portal on the official Meta Cloud API — Excel contact uploads, Claude AI template chat, multi-campaign scheduling, anti-ban send queues, and live delivery analytics for up to 10,000 messages per day.",
     problem:
@@ -103,9 +172,22 @@ export const devProjects = [
   },
   {
     id: 3,
+    slug: "hyperpark-marketing-site",
     name: "HyperPark Marketing Site",
+    steps: [
+      { icon: "search", label: "SEO research" },
+      { icon: "write", label: "Website copy" },
+      { icon: "design", label: "Graphics" },
+      { icon: "promote", label: "Digital marketing" },
+    ],
+    photos: [],
     description:
       "Led website content and graphics for HyperPark, a smart parking solution — high-SEO copy with Semrush and Ubersuggest, wireframes and creatives in Canva and Adobe, plus organic and paid digital marketing to drive B2B lead generation.",
+    highlights: [
+      "SEO Website Copy: Search-focused website content written with Semrush and Ubersuggest.",
+      "Wireframes and Creatives: Page wireframes and graphics made in Canva and Adobe.",
+      "Organic and Paid Marketing: Digital marketing to drive B2B lead generation.",
+    ],
     technologies: ["SEO", "Semrush", "Canva"],
     github: "https://github.com/",
     demo: "",
@@ -114,9 +196,22 @@ export const devProjects = [
   },
   {
     id: 4,
+    slug: "ritebite-shopify-rebrand",
     name: "Ritebite Shopify Rebrand",
+    steps: [
+      { icon: "review", label: "Store surveys" },
+      { icon: "compare", label: "Competitor analysis" },
+      { icon: "target", label: "New positioning" },
+      { icon: "store", label: "Shopify store" },
+    ],
+    photos: [],
     description:
       "Strategic brand repositioning and Shopify e-commerce website development for Ritebite (Naturell India) — store surveys, competitive analysis, and a kids-focused digital brand experience built for conversion and SEO visibility.",
+    highlights: [
+      "Store Surveys: In-store research to guide the brand repositioning.",
+      "Competitive Analysis: A review of competing brands to shape the new direction.",
+      "Kids-Focused Digital Experience: A Shopify store built for conversion and SEO visibility.",
+    ],
     technologies: ["Shopify", "Brand Strategy", "E-commerce SEO"],
     github: "https://github.com/",
     demo: "",

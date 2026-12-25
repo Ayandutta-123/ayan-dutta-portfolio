@@ -14,9 +14,24 @@ const DEFAULT_LINKEDIN = "https://www.linkedin.com/in/ayan-dutta-840b981a0/";
 type HeroProps = {
   hero?: SanityHero | null;
   settings?: SanitySiteSettings | null;
+  /** True when the visitor comes back from another page */
+  skipIntro?: boolean;
 };
 
-const Hero = ({ hero, settings }: HeroProps) => {
+/** Same animation, without the wait for the intro to finish. */
+const withoutWait = (variants: typeof bodyAnimation | typeof imageAnimation) => ({
+  ...variants,
+  animate: {
+    ...variants.animate,
+    transition: { ...variants.animate.transition, delay: 0.3 },
+  },
+});
+
+const Hero = ({ hero, settings, skipIntro = false }: HeroProps) => {
+  const bodyVariants = skipIntro ? withoutWait(bodyAnimation) : bodyAnimation;
+  const imageVariants = skipIntro
+    ? withoutWait(imageAnimation)
+    : imageAnimation;
   const name = hero?.name || settings?.title || "Ayan Dutta";
   const bookCallUrl =
     hero?.bookCallUrl ||
@@ -55,7 +70,7 @@ const Hero = ({ hero, settings }: HeroProps) => {
         <Link href={bookCallUrl} target="_blank" aria-label="BOOK A CALL">
           <motion.button
             className="rounded-md border-2 border-[var(--text)] px-3 py-1.5 text-[12px] font-semibold text-[var(--text)] sm:px-4 sm:py-2 sm:text-[14px] md:text-[16px]"
-            variants={bodyAnimation}
+            variants={bodyVariants}
           >
             BOOK A CALL
           </motion.button>
@@ -69,7 +84,7 @@ const Hero = ({ hero, settings }: HeroProps) => {
         >
           <motion.p
             className="text-[14px] font-bold text-[var(--text)] sm:text-[16px]"
-            variants={bodyAnimation}
+            variants={bodyVariants}
           >
             LinkedIn
           </motion.p>
@@ -83,11 +98,12 @@ const Hero = ({ hero, settings }: HeroProps) => {
         >
           <AnimatedWords
             title={name}
-            style="inline-block overflow-hidden pt-1 -mr-4 sm:-mr-5 md:-mr-7 lg:-mr-9 -mb-1 sm:-mb-2 md:-mb-3 lg:-mb-4"
+            style="inline-block pt-1"
+            delay={skipIntro ? 0.2 : undefined}
           />
           <motion.div
-            className="relative z-10 mt-5 sm:absolute sm:bottom-[-100px] sm:left-1/2 sm:mt-0 sm:-translate-x-1/2 md:bottom-[-130px] lg:bottom-[-150px]"
-            variants={imageAnimation}
+            className="relative z-10 mt-5 sm:absolute sm:bottom-[-100px] sm:left-1/2 sm:mt-0 sm:-translate-x-1/2 md:bottom-[-130px] lg:bottom-[-106px]"
+            variants={imageVariants}
           >
             <Link href={bookCallUrl} target="_blank" aria-label="Book a call">
               <Image
@@ -98,7 +114,7 @@ const Hero = ({ hero, settings }: HeroProps) => {
                 alt={profileAlt}
                 data-blobity-tooltip="Open to digital marketing & AI automation work — DM or Book a Call"
                 data-blobity-invert="false"
-                className="h-auto w-[110px] rounded-[14px] object-cover object-top sm:w-[150px] sm:rounded-[16px] md:w-[200px] md:rounded-[32px] lg:w-[245px]"
+                className="h-auto w-[110px] rounded-[14px] object-cover object-top sm:w-[150px] sm:rounded-[16px] md:w-[200px] md:rounded-[32px] lg:w-[170px]"
               />
             </Link>
           </motion.div>
@@ -108,7 +124,7 @@ const Hero = ({ hero, settings }: HeroProps) => {
       <div className="relative z-20 mx-auto mb-28 grid w-full max-w-[1440px] grid-cols-1 items-start gap-4 px-[5%] pb-4 sm:absolute sm:bottom-10 sm:left-1/2 sm:mb-0 sm:w-[90%] sm:-translate-x-1/2 sm:px-0 md:bottom-12 lg:grid-cols-2 lg:gap-12">
         <motion.div
           className="w-full max-w-[420px] justify-self-center lg:justify-self-start"
-          variants={bodyAnimation}
+          variants={bodyVariants}
         >
           <p className={`z-50 text-center lg:text-left ${blurbClass}`}>
             {showCompanyLink && !hero?.leftText ? (
@@ -132,7 +148,7 @@ const Hero = ({ hero, settings }: HeroProps) => {
 
         <motion.div
           className="hidden w-full max-w-[420px] justify-self-end lg:block"
-          variants={bodyAnimation}
+          variants={bodyVariants}
         >
           <p className={`text-right ${blurbClass}`}>{rightText}</p>
         </motion.div>

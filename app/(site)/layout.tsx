@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Syne } from "next/font/google";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/react";
+import SiteShell from "../components/SiteShell";
 import { getHero, getSiteSettings } from "../../sanity/lib/queries";
 
 const syne = Syne({
@@ -23,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     "Ayan Dutta — Associate Digital Marketer in Bengaluru. Performance marketing, Google Ads, AI-powered SEO automation, B2B lead generation, WhatsApp campaign automation, and social media engines.";
 
   return {
+    metadataBase: new URL("https://ayan-dutta-portfolio.vercel.app"),
     title,
     description,
     generator: "Next.js",
@@ -61,7 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: name,
       images: [
         {
-          url: "https://user-images.githubusercontent.com/84178696/228620835-e3cc5c9b-72fc-4f54-a628-407ef7b650f5.png",
+          url: "/og-image.png",
           width: 1200,
           height: 630,
           alt: title,
@@ -75,7 +77,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       images: [
-        "https://user-images.githubusercontent.com/84178696/228620835-e3cc5c9b-72fc-4f54-a628-407ef7b650f5.png",
+        "/og-image.png",
       ],
     },
     robots: {
@@ -100,7 +102,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     <div
       className={`${syne.className} site-shell scroll-smooth scrollbar-thin scrollbar-track-[var(--scrollbar-track)] scrollbar-thumb-[var(--scrollbar-thumb)]`}
     >
-      {children}
+      <SiteShell>{children}</SiteShell>
       <Analytics />
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </div>

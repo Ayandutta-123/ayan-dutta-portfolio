@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -9,6 +10,7 @@ import { faXmark } from "@fortawesome/free-solid-svg-icons";
 type ProjectDetailsModalProps = {
   open: boolean;
   onClose: () => void;
+  slug?: string;
   name: string;
   problem?: string;
   solution?: string;
@@ -19,6 +21,7 @@ type ProjectDetailsModalProps = {
 const ProjectDetailsModal = ({
   open,
   onClose,
+  slug,
   name,
   problem,
   solution,
@@ -165,6 +168,17 @@ const ProjectDetailsModal = ({
                       ))}
                     </div>
                   </section>
+                ) : null}
+
+                {slug ? (
+                  <Link
+                    href={`/projects/${slug}`}
+                    className="inline-flex items-center gap-2 self-start rounded-md border-2 border-[var(--text)] px-4 py-2 text-[13px] font-bold uppercase tracking-wide text-[var(--text)]"
+                    data-no-blobity
+                  >
+                    Open full page
+                    <span aria-hidden="true">→</span>
+                  </Link>
                 ) : null}
               </div>
             </div>
