@@ -25,7 +25,7 @@
     "eslint-config-next": "13.2.3",
     "framer-motion": "^10.6.1",
     "gsap": "^3.11.5",
-    "next": "^14.2.18",
+    "next": "^15.5.31",
     "next-sanity": "^9.8.18",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
@@ -39,6 +39,7 @@
     "touch-cli": "^0.0.1"
   },
   "devDependencies": {
+    "@img/sharp-wasm32": "^0.35.6",
     "@types/node": "18.15.0",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
