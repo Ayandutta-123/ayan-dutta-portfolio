@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useEffect } from "react";
 import { useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import { INTRO_SECONDS } from "../utils/intro";
 
 type AnimatedWordsProps = {
   title: string;
@@ -13,7 +14,7 @@ type AnimatedWordsProps = {
 const AnimatedWords: React.FC<AnimatedWordsProps> = ({
   title,
   style,
-  delay = 6,
+  delay = INTRO_SECONDS,
 }) => {
   const ctrls = useAnimation();
 

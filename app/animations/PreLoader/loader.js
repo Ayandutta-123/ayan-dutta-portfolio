@@ -16,41 +16,32 @@ export const preLoaderAnim = () => {
   // Lock scroll while the intro plays
   document.body.style.overflowY = "hidden";
 
+  // Kept to about 2 seconds in total: the page is hidden while this plays.
+  // If you change it, also adjust INTRO_SECONDS in app/utils/intro.ts.
   tl.to(".texts-container", {
     duration: 0,
     opacity: 1,
-    ease: "Power3.easeOut",
   })
     .from(".texts-container span", {
-      duration: 1.5,
-      delay: 1,
+      duration: 0.6,
+      delay: 0.1,
       y: 70,
       skewY: 10,
-      stagger: 0.4,
+      stagger: 0.12,
       ease: "Power3.easeOut",
     })
     .to(".texts-container span", {
-      duration: 1,
+      duration: 0.4,
+      delay: 0.15,
       y: 70,
       skewY: -20,
-      stagger: 0.2,
+      stagger: 0.06,
       ease: "Power3.easeOut",
-    })
-    .to("body", {
-      duration: 0.01,
-      overflowY: "auto",
-      ease: "power3.inOut",
-    })
-    .from(".sub", {
-      duration: 1,
-      opacity: 0,
-      y: 80,
-      ease: "expo.easeOut",
     })
     .to(
       ".preloader",
       {
-        duration: 1.5,
+        duration: 0.6,
         height: "0vh",
         ease: "Power3.easeOut",
         onComplete: () => {
@@ -58,7 +49,7 @@ export const preLoaderAnim = () => {
           mobileLanding();
         },
       },
-      "-=2"
+      "-=0.25"
     )
     .to(".preloader", {
       duration: 0,

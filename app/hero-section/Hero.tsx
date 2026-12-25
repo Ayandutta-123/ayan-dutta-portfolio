@@ -59,7 +59,7 @@ const Hero = ({ hero, settings, skipIntro = false }: HeroProps) => {
 
   return (
     <motion.section
-      className="relative z-10 flex min-h-[100svh] w-full flex-col items-stretch justify-between overflow-hidden bg-[url('.//../public/hero.jpg')] bg-cover bg-center py-0 sm:min-h-[90vh] md:min-h-[100vh] 3xl:min-h-[85vh]"
+      className="relative z-10 flex min-h-[100svh] w-full flex-col items-stretch justify-between overflow-hidden bg-[url('.//../public/hero.webp')] bg-cover bg-center py-0 sm:min-h-[90vh] md:min-h-[100vh] 3xl:min-h-[85vh]"
       id="home"
       initial="initial"
       animate="animate"

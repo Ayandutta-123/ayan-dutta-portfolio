@@ -11,8 +11,8 @@ const SongCard = ({ title, artist, image, link }: SongProps) => {
         <Image
           src={image}
           alt={title}
-          width={540}
-          height={380}
+          width={270}
+          height={190}
           className="h-full w-full items-stretch justify-center rounded-xl object-cover"
         />
         <div className=" hidden h-[150%] w-full bg-gradient-to-t from-black to-transparent"></div>

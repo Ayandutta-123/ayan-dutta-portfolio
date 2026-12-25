@@ -16,7 +16,7 @@ const PreLoader = () => {
         el.style.display = "none";
         el.style.height = "0px";
       }
-    }, 7000);
+    }, 4000);
 
     return () => {
       window.clearTimeout(failSafe);
