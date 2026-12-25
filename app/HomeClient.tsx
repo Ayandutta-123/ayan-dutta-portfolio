@@ -33,6 +33,8 @@ function HomeShell({ content }: HomeClientProps) {
     const isTouchOnly = window.matchMedia("(hover: none)").matches;
     if (isTouchOnly) {
       blobityInstance.current.destroy();
+      // Forget the destroyed instance: updating it later crashes the page
+      blobityInstance.current = null;
       return;
     }
 
