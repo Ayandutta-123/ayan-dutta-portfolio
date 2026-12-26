@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useAnimation, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
 type AnimatedBodyProps = {
@@ -17,21 +16,10 @@ export default function AnimatedBody({
 }: AnimatedBodyProps) {
   //   const text = "Animated Text"; // This would normally be passed into this component as a prop!
 
-  const ctrls = useAnimation();
-
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
   });
-
-  useEffect(() => {
-    if (inView) {
-      ctrls.start("visible");
-    }
-    if (!inView) {
-      ctrls.start("hidden");
-    }
-  }, [ctrls, inView]);
 
   const wordAnimation = {
     hidden: {},
@@ -62,7 +50,7 @@ export default function AnimatedBody({
       ref={ref}
       aria-hidden="true"
       initial="hidden"
-      animate={ctrls}
+      animate={inView ? "visible" : "hidden"}
       variants={bodyAnimation}
     >
       {text}

@@ -1,10 +1,10 @@
 "use client";
 
-import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import Footer from "../footer/Footer";
+import Reveal from "../animations/Reveal";
 import {
   projectImageAnimation,
   riseWithFade,
@@ -16,26 +16,6 @@ import type { SanitySiteSettings } from "../../sanity/lib/types";
 import LaptopFrame from "../work-section/LaptopFrame";
 import PageTitle from "./PageTitle";
 import { StepsVisual } from "./ProjectVisual";
-
-const Reveal = ({
-  children,
-  className,
-  variants = riseWithFade,
-}: {
-  children: ReactNode;
-  className?: string;
-  variants?: typeof riseWithFade | typeof slideInFromLeft;
-}) => (
-  <motion.div
-    className={className}
-    variants={variants}
-    initial="initial"
-    whileInView="animate"
-    viewport={{ once: true, amount: 0.1 }}
-  >
-    {children}
-  </motion.div>
-);
 
 const headingClass =
   "text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--text)]";

@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import SongCarousel from "./SongCarousel";
+import { getAboutContent } from "./aboutContent";
 import "../animations/animate.css";
 import AnimatedBody from "../animations/AnimatedBody";
 import AnimatedTitle from "../animations/AnimatedTitle";
@@ -11,31 +13,8 @@ type AboutProps = {
   songs?: SanitySong[] | null;
 };
 
-const DEFAULT_PARAS = [
-  "I specialize in performance marketing, B2B digital marketing, and AI-powered SEO automation. From Google Ads campaigns across GCC and Indian Tier-1 cities to high-converting website content, I help brands generate qualified leads and scale organic growth.",
-  "I blend Semrush, Ubersuggest, Meta Ads, HubSpot CRM, and Google Analytics with hands-on creative production in Canva, Adobe Photoshop, and Lightroom — so strategy and execution stay in one loop.",
-  "Beyond paid media, I build AI content automation systems, social media engines, and WhatsApp campaign platforms using Next.js, FastAPI, Claude API, n8n, and the Meta WhatsApp Cloud API — cutting manual marketing effort by up to 90%.",
-  "I've shipped Shopify brand repositioning, Webflow CMS publishing pipelines, product marketing for AI startups, and email nurture programs that drive engagement across B2B funnels.",
-  "I'm currently building growth systems at Hyperthinks System and always open to collaborations in digital marketing, SEO strategy, and marketing automation.",
-];
-
 const About = ({ about, songs }: AboutProps) => {
-  const headline =
-    about?.headline ||
-    "I BUILD GROWTH ENGINES, AUTOMATE MARKETING, SCALE BRANDS.";
-  const paragraphs =
-    about?.paragraphs && about.paragraphs.length > 0
-      ? about.paragraphs
-      : DEFAULT_PARAS;
-  const frontendTools =
-    about?.frontendTools ||
-    "Canva, Microsoft Office Suite (Word, Advanced Excel, PowerPoint), Adobe Photoshop & Lightroom, WordPress, Shopify, Semrush, SEO, Meta Ads, Google Ads, Reddit Ads, HubSpot CRM.";
-  const backendTools =
-    about?.backendTools ||
-    "SQL, Python, Postman, N8N, Webflow, Cursor AI, Emergent, Meta API, Railway.app, Brevo, Vercel.";
-  const uiLibraries =
-    about?.uiLibraries ||
-    "Google Analytics, Power BI, Looker Studio, JIRA, Ubersuggest.";
+  const { headline, paragraphs, tools } = getAboutContent(about);
   const songsNote =
     about?.songsNote ||
     "A few songs I can recommend if you're looking for some fresh tunes :)";
@@ -66,42 +45,28 @@ const About = ({ about, songs }: AboutProps) => {
                 }
               />
             ))}
+            <Link
+              href="/about"
+              className="mt-2 inline-flex items-center gap-2 self-start rounded-md border-2 border-[var(--text)] px-5 py-3 text-[14px] font-bold uppercase leading-normal tracking-wide sm:px-7 sm:text-[16px]"
+            >
+              More about me <span aria-hidden="true">→</span>
+            </Link>
           </div>
 
           <div className="mb-24 flex w-[100%] flex-col gap-4 text-[18px] font-normal leading-relaxed tracking-wide text-[var(--text)]/80 sm:mb-32 md:mb-40 md:gap-6 md:text-[16px] md:leading-normal lg:mt-0 lg:mb-16 lg:max-w-[30%] lg:text-[18px]">
-            <div className="flex flex-col gap-4 md:gap-3">
-              <AnimatedTitle
-                text={"Marketing Tools"}
-                className={
-                  "text-[24px] text-[var(--text)] md:text-[30px] lg:text-[20px]"
-                }
-                wordSpace={"mr-[0.25em]"}
-                charSpace={"mr-[0.01em]"}
-              />
-              <AnimatedBody text={frontendTools} />
-            </div>
-            <div className="flex flex-col gap-3">
-              <AnimatedTitle
-                text={"Automation Stack"}
-                className={
-                  "text-[24px] text-[var(--text)] md:text-[30px] lg:text-[20px]"
-                }
-                wordSpace={"mr-[0.25em]"}
-                charSpace={"mr-[0.01em]"}
-              />
-              <AnimatedBody text={backendTools} />
-            </div>
-            <div className="flex flex-col gap-3">
-              <AnimatedTitle
-                text={"Analytics & Ads"}
-                className={
-                  "text-[24px] text-[var(--text)] md:text-[30px] lg:text-[20px]"
-                }
-                wordSpace={"mr-[0.25em]"}
-                charSpace={"mr-[0.01em]"}
-              />
-              <AnimatedBody text={uiLibraries} />
-            </div>
+            {tools.map(({ title, text }) => (
+              <div key={title} className="flex flex-col gap-3">
+                <AnimatedTitle
+                  text={title}
+                  className={
+                    "text-[24px] text-[var(--text)] md:text-[30px] lg:text-[20px]"
+                  }
+                  wordSpace={"mr-[0.25em]"}
+                  charSpace={"mr-[0.01em]"}
+                />
+                <AnimatedBody text={text} />
+              </div>
+            ))}
           </div>
         </div>
         <div className="mt-10 flex flex-col md:-mt-0 lg:mt-28">

@@ -1,29 +1,21 @@
 import { motion } from "framer-motion";
-import { useEffect } from "react";
-import { useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 
 type AnimatedWords2Props = {
   title: string;
   style: string;
+  as?: "h1" | "h2";
 };
 
-const AnimatedWords2: React.FC<AnimatedWords2Props> = ({ title, style }) => {
-  const ctrls = useAnimation();
-
+const AnimatedWords2: React.FC<AnimatedWords2Props> = ({
+  title,
+  style,
+  as: Heading = "h1",
+}) => {
   const { ref, inView } = useInView({
     threshold: 0.5,
     triggerOnce: true,
   });
-
-  useEffect(() => {
-    if (inView) {
-      ctrls.start("animate");
-    }
-    if (!inView) {
-      ctrls.start("initial");
-    }
-  }, [ctrls, inView]);
 
   const wordAnimation2 = {
     initial: {
@@ -42,13 +34,13 @@ const AnimatedWords2: React.FC<AnimatedWords2Props> = ({ title, style }) => {
   };
 
   return (
-    <h1 aria-label={title} role="heading">
+    <Heading aria-label={title}>
       <motion.span className={style} ref={ref}>
         {title.split(" ").map((word, index) => (
           <motion.div
             key={index}
             initial="initial"
-            animate={ctrls}
+            animate={inView ? "animate" : "initial"}
             className="flex items-center justify-center overflow-hidden last:mr-0 pb-2 sm:pb-0"
             transition={{
               delayChildren: index * 0.25,
@@ -64,7 +56,7 @@ const AnimatedWords2: React.FC<AnimatedWords2Props> = ({ title, style }) => {
           </motion.div>
         ))}
       </motion.span>
-    </h1>
+    </Heading>
   );
 };
 

@@ -4,7 +4,6 @@ import Hero from "./hero-section/Hero";
 import { useEffect, useState } from "react";
 import PreLoader from "./animations/PreLoader/PreLoader";
 import dynamic from "next/dynamic";
-import Education from "./reviews-section/EducationGrid";
 import type { PortfolioContent } from "../sanity/lib/types";
 import HelpBubble from "./components/HelpBubble";
 import { introSeen, markIntroSeen } from "./utils/intro";
@@ -64,7 +63,6 @@ export default function HomeClient({ content }: HomeClientProps) {
         <Work projects={content.projects} />
         <Skills />
         <Partner />
-        <Education />
         <Contact settings={content.settings} />
         <Footer settings={content.settings} />
       </main>

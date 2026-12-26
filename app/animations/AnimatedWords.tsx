@@ -1,6 +1,4 @@
 import { motion } from "framer-motion";
-import { useEffect } from "react";
-import { useAnimation } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import { INTRO_SECONDS } from "../utils/intro";
 
@@ -16,21 +14,10 @@ const AnimatedWords: React.FC<AnimatedWordsProps> = ({
   style,
   delay = INTRO_SECONDS,
 }) => {
-  const ctrls = useAnimation();
-
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
   });
-
-  useEffect(() => {
-    if (inView) {
-      ctrls.start("animate");
-    }
-    if (!inView) {
-      ctrls.start("initial");
-    }
-  }, [ctrls, inView]);
 
   const wordAnimation = {
     initial: {
@@ -68,7 +55,7 @@ const AnimatedWords: React.FC<AnimatedWordsProps> = ({
           <motion.div
             key={index}
             initial="initial"
-            animate={ctrls}
+            animate={inView ? "animate" : "initial"}
             // variants={staggerChildren}
             transition={{
               delayChildren: index * 0.25,

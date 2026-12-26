@@ -17,6 +17,7 @@ const Education = () => {
         className={`relative mb-16 flex w-full flex-col items-center justify-center gap-10 text-[var(--text)] sm:items-center lg:max-w-[1440px]`}
       >
         <AnimatedWords2
+          as="h2"
           title={"Education"}
           style={`flex max-w-[500px] flex-col items-start text-left pr-2 sm:pr-5 ${monaSans.className} font-extrabold uppercase leading-[0.9em] text-[var(--text)] sm:max-w-full sm:flex-row sm:items-center sm:justify-center sm:text-center lg:text-center text-[clamp(48px,12vw,155.04px)]`}
         />
@@ -25,7 +26,7 @@ const Education = () => {
           className="w-[92%] text-center text-[13px] font-semibold uppercase leading-relaxed sm:w-[500px] sm:text-[14px] md:w-[650px] md:text-[16px]"
         />
       </div>
-      <motion.div className="grid w-[90%] max-w-[900px] grid-cols-1 place-content-center place-items-center gap-x-6 gap-y-6 sm:grid-cols-2">
+      <motion.div className="grid w-[90%] max-w-[900px] grid-cols-1 place-content-center items-stretch justify-items-center gap-x-6 gap-y-6 sm:grid-cols-2">
         {educationDetails.map((item, index) => (
           <EducationCard
             key={`${item.degree}-${index}`}
